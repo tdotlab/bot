@@ -12,14 +12,14 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only one tiny two-bot job has been run.** See [docs/STATUS.md](docs/STATUS.md).
+**Early: only two tiny two-bot jobs have been run.** See [docs/STATUS.md](docs/STATUS.md).
 
 ## Which one do I want?
 
 | | For | Can you open and steer each agent? |
 | --- | --- | --- |
 | Bot | A few jobs side by side that you want to watch | Yes, that is the point |
-| Swarm | A fast burst of parallel work, with a shared board and a verifier | Mostly through the lead |
+| [Swarm](https://github.com/tdotlab/swarm) | A fast burst of parallel work, with a shared board and a verifier | Mostly through the lead |
 | [Teamwork](https://github.com/tdotlab/teamwork) | Long, careful projects with independent checkers | Mostly through the lead |
 
 Bot has no independent checker. The lead looks at the work, and that is all.

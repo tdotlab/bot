@@ -1,16 +1,16 @@
 # Status
 
-Updated 2026-12-24. **One small run has passed, in the Claude desktop app.**
+Updated 2026-12-24. **Two small runs have passed, in the Claude desktop app.**
 
 | Agent | State |
 | --- | --- |
-| Claude desktop app | One tiny two-bot job passed, on Windows |
+| Claude desktop app | Two tiny two-bot jobs passed, on Windows |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex | Not run. Notes from the source of 0.180.0 and the docs |
 | Hermes | Not run. Notes from the docs |
 | OpenCode 2 | Not run. Notes from the source of 2.6.7 and the docs |
 
-## The two-bot run, 2026-12-24
+## The scripted run, 2026-12-24
 
 The user opened the lead session from a phone (Remote Control), on Haiku 5.5 at high
 effort. It started two bots on Haiku 5.5 at medium. One invented a small file format and
@@ -25,11 +25,29 @@ wrote five scores; the other wrote a script that totals them.
 - The script printed the right total. It took under a minute from the bots starting to the
   last report.
 
-**What this doesn't show:** it was one tiny job, and the lead was following a detailed
-steps file. It doesn't show that Haiku can split an ordinary request into bots by itself.
+The lead was following a detailed steps file.
 
-**Found:** the lead left "The user may talk to you here" out of its briefs. The brief's
-wording was changed afterwards, and the new wording has not been run.
+**Found:** the lead left "The user may talk to you here" out of its briefs. The wording
+was changed, and the next run kept it.
+
+## The unscripted run, 2026-12-24
+
+The user gave an ordinary request (a small to-do program with tests and a README) with
+`/bot`, from a phone. A Haiku 5.5 lead split it by itself into two Haiku 5.5 bots, one for
+the program and one for the tests and README, and put the same interface in both briefs.
+
+- One bot ended its turn as WAITING, and the other's message woke it.
+- All 20 tests passed when rerun, and adding, listing and finishing worked by hand. Each
+  bot reported staying in its own files, and nothing seen contradicted that.
+- The lead said that one agent would have been faster and cheaper for this job.
+
+**Found:** the two bots' messages crossed and the same news was sent twice, and the lead
+finished without offering to archive them. Both wordings were changed afterwards and
+**the new wording has not been run.**
+
+The lead ran the tests but did not read the code, and said so. Nobody caught that a data
+file holding valid JSON of the wrong shape, such as `[1,2]`, crashes the program. One
+agent's check is not an independent review.
 
 ## Also tried, without the skill
 
@@ -40,6 +58,6 @@ wording was changed afterwards, and the new wording has not been run.
 
 ## Not tested
 
-A lead splitting a normal request unaided, three bots, a stuck or blocked bot, a file
+Three bots, a stuck or blocked bot, a file
 conflict, a user talking to a bot mid-job, archiving at the end, saved agents, a real
 project, and every host but the desktop app.
