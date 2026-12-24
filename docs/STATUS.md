@@ -1,13 +1,14 @@
 # Status
 
 Updated 2026-12-24. **Small runs only: five in the Claude desktop app, two on Muse, and
-four in the Codex terminal. The last on each finished the job.**
+four in the Codex terminal. The last on each finished the job. One in Antigravity stopped at a block.**
 
 | Agent | State |
 | --- | --- |
 | Claude desktop app | Five tiny two-bot jobs on Windows; the last passed the request test |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex terminal, real tasks | Two tiny two-bot jobs. The brief gets cut down |
+| Antigravity terminal | One two-bot job, stopped at a sandbox block |
 | Codex desktop app | Not run. Notes from the app 26.1123 |
 | Codex, sub-agent fallback | Two tiny two-bot jobs in the terminal |
 | Muse | Two tiny two-bot jobs; both the request test and the finish passed |
@@ -137,7 +138,14 @@ from learning how to use them together.
 These results are the lead's own account and the output it printed. The files are on Muse's
 machine and were not opened separately.
 
-## Codex terminal, real tasks, 2026-12-24
+## Antigravity terminal, 2026-12-24
+
+One run in 1.6.4 on Windows, Gemini Helium at low, auto mode. **Not finished.** `/bot` loaded,
+and the lead started two sub-agents, gave each the other's address, and said how to open them.
+The converter bot wrote its files, but the sandbox wouldn't let it run Python. It reported
+STUCK, which woke the lead. The lead named the bot and what was blocked, didn't work around it,
+and gave the user the words to paste in that bot. This is the first time a stuck bot has been
+seen on any host. Typing to a bot, and the finish, weren't reached.
 
 Two runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
 ran through a server on its default local address, which gives the lead `create_thread` and

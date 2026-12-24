@@ -10,6 +10,7 @@ the tools you have. "Not run" means it comes from docs or source code only.
 | Codex app and terminal | Real tasks | Yes, if they have the tools | Not seen | Two small terminal runs; app not run |
 | Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
 | Muse | Real side chats, but not what the lead sends | Yes | Yes | Two small two-bot runs |
+| Antigravity | Sub-agents they can open and type to | Yes | Yes | One terminal run, not finished |
 | OpenCode 2 | Real sessions | Yes | Yes | Not run |
 
 ## Claude desktop app
@@ -190,6 +191,27 @@ them: the user can't type to a sub-agent.
 - **Models** can't be set. Bots share your memory and one small VM: two is plenty.
 - Keep the project in the persistent workspace, not a temp folder.
 - Offer `chat.archive` at the end. Never use `chat.delete`.
+## Antigravity
+
+One unfinished run in the 1.6.4 terminal: starting bots and hearing that one was stuck both
+worked. The rest is from its tool descriptions and Google's docs, December 2026.
+
+Bots are sub-agents. Unlike most hosts, the user can open one's conversation and type to it,
+even after it has finished, so you needn't warn that they are hidden.
+
+- **Start** each bot with `invoke_subagent`. `Role` is its name and `Prompt` is the whole brief.
+  It returns a `conversationId`.
+- **Addresses** are those ids. You get one only after starting a bot, so start them all, then
+  use `send_message` to give each bot the others' ids. Say so in the brief.
+- **Messages:** `send_message` with `Recipient` and `Message`. It wakes an idle bot.
+- **You are told when a bot finishes or is blocked,** so end your turn and don't poll.
+- **How the user talks to a bot:** in the app, click it in the conversation or in the
+  Subagents list. In the terminal, type `@name message`, or `/agents` to open it. Tell them
+  the exact name to use.
+- **Checking what the user typed in a bot:** no way has been checked. Ask the user.
+- **Model:** leave `Model` out unless the user named one.
+- Don't use its `swarm` tool for this. That is its own `/swarm`.
+- `manage_subagents` with `kill` ends a bot for good. Never use it without a yes.
 ## OpenCode 2
 
 Not run. From the source of 2.6.7. Older versions, and OpenCode 1, may not have these tools.
