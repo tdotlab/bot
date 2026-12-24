@@ -12,7 +12,7 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only twelve tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
+**Early: only thirteen tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
 
 ## Which one do I want?
 
@@ -45,22 +45,21 @@ many more tokens than one agent.
 
 ## What hasn't been tested
 
-Five runs were in the Claude desktop app on Windows with Haiku 5.5, two on Muse, and four in the
-Codex terminal: two with separate tasks, two with its sub-agents as a fallback. One in Antigravity
+Five runs were in the Claude desktop app on Windows with Haiku 5.5, two on Muse, and five in the
+Codex terminal: three with separate tasks, two with its sub-agents as a fallback. One in Antigravity
 stopped when its sandbox blocked a bot. Each was two bots and a toy job. Not tested:
 
 - three bots, getting a stuck bot going again, or two bots wanting one file
 - any job bigger than a toy
 - Sonnet bots, which are the default
-- the Codex desktop app, or typing to a bot in Codex
+- the Codex desktop app, or typing to a bot in Codex by hand
 - whether it beats a plain request on Muse, which already has chats that message each other
 - the Claude Code terminal, Hermes, OpenCode or any other agent
 - the install command below, outside Claude Code
 - the latest wording that keeps bots in your permission mode. In the last run they started
   in Manual mode and the user had to approve their actions by hand.
 
-A lead also doesn't always copy the brief as written. In Codex it cut out the rules about you
-talking to a bot. Details are in
+A lead also doesn't always copy the brief as written. Details are in
 [docs/STATUS.md](docs/STATUS.md).
 
 ## Install

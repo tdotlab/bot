@@ -7,7 +7,7 @@ the tools you have. "Not run" means it comes from docs or source code only.
 | --- | --- | --- | --- | --- |
 | Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Five small two-bot runs |
 | Claude Code terminal | Real background sessions, in `claude agents` | Yes | Yes | Not run |
-| Codex app and terminal | Real tasks | Yes, if they have the tools | Not seen | Two small terminal runs; app not run |
+| Codex app and terminal | Real tasks | Yes, if they have the tools | Yes | Three small terminal runs; app not run |
 | Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
 | Muse | Real side chats, but not what the lead sends | Yes | Yes | Two small two-bot runs |
 | Antigravity | Sub-agents they can open and type to | Yes | Yes | One terminal run, not finished |
@@ -126,10 +126,17 @@ skill is that request, so don't use sub-agents instead.
   through its own shared background server. `--no-daemon`, `--remote` and any `-c` option turn
   them off. Having the others but not these two means you don't. The user opens a bot with
   `codex agents`.
-- **Brief: never put it in the prompt.** The terminal allows 1,000 bytes, so you would cut the
-  parts that matter. Copy the whole brief to a file in the temp folder first, one per bot. Then
-  the prompt is only: "You are <name>. Read <path> first: it is your brief." Use full paths for
-  every file in it.
+- **Brief:** the terminal allows 1,000 bytes, so don't paste the whole brief or write a file.
+  Send this instead, filled in, with full paths. The last paragraph must stay as it is:
+
+  ```
+  You are <name>, a bot. The lead is task <your id>.
+  Job: <what to make, and the check that proves it>
+  You own: <files>. Edit nothing else.
+  Team: <name>, find its id with list_threads by title, owns <files>. <Who sends what to whom.>
+
+  Before anything else, read the code block under "## The brief" in <full path of this skill's SKILL.md>. Everything in it from "Messages:" down is your rules. Ignore the rest of that file: you are not the lead. Send messages with send_message_to_thread. Send the lead your report before you end as DONE or STUCK.
+  ```
 - **Addresses** are thread ids. `create_thread` gives you the bot's. A bot finds yours in
   the `source_thread_id` of its first message, and the others with `list_threads`, by title.
 - **Model:** pass `model` only if the user named one. Otherwise bots use yours.
@@ -137,8 +144,9 @@ skill is that request, so don't use sub-agents instead.
   doing what, call `wait_threads` with all the bots, two minutes at most per call, until they
   are done. It returns early if the user types to you. Also add to every brief: "Before you end
   a turn as DONE or STUCK, send your report to the lead with `send_message_to_thread`."
-- **Checking what the user typed in a bot:** `read_thread`. Text wrapped in
-  `<codex_delegation>` came from another task. Plain text is the user's.
+- **Checking what the user typed in a bot:** in the terminal you can't. `read_thread` shows only
+  the last message of each turn, not the user's. Ask the user once, quoting the words. In the
+  app it hasn't been checked.
 - Sending a message or starting a task can need approval. If it is refused, tell the user.
 - **Without those tools,** use sub-agents and say so first. With `spawn_agent`, pass
   `fork_turns: "none"`, or each one gets your whole conversation and takes itself for the
