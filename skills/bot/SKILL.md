@@ -106,7 +106,9 @@ bot's session, as `hosts.md` says. If the user's own words are there, they have 
 make them repeat it. Decide how the pieces fit and tell the bots it affects. This covers
 ordinary work on the job only. Anything blocked, or that deletes, publishes, pushes or
 changes permissions, needs their answer in the session that does it. If you can't find
-their words, or can't read the session, ask them.
+their words, or can't read the session, ask them. Read it only the way `hosts.md` says:
+**never look for it in the host's own files, database or settings.** They hold the user's
+other conversations and logins.
 
 Don't do the bots' work. If a bot dies, look at what it left before starting another.
 

@@ -1,7 +1,8 @@
 # Status
 
-Updated 2026-12-24. **Small runs only: five in the Claude desktop app, two on Muse, and
-five in the Codex terminal. The last on each finished the job. One in Antigravity stopped at a block.**
+Updated 2026-12-24. **Nineteen small runs, all with two bots: five in the Claude desktop app, five in the
+Codex terminal, four in the Hermes terminal, two on Muse, and one each on OpenCode, OpenClaw and
+Antigravity. One on Hermes failed, and the one in Antigravity stopped at a block.**
 
 | Agent | State |
 | --- | --- |
@@ -12,8 +13,10 @@ five in the Codex terminal. The last on each finished the job. One in Antigravit
 | Codex desktop app | Not run. Notes from the app 26.1123 |
 | Codex, sub-agent fallback | Two tiny two-bot jobs in the terminal |
 | Muse | Two tiny two-bot jobs; both the request test and the finish passed |
-| Hermes | Not run. Notes from the docs |
-| OpenCode 2 | Not run. Notes from the source of 2.6.7 and the docs |
+| Hermes terminal | Four tiny two-bot jobs, three on Windows and one on Linux; one failed |
+| Hermes desktop app | Not run |
+| OpenCode 2 | One tiny two-bot job on 2.6.7 |
+| OpenClaw | One tiny two-bot job on 2026.12.20 |
 
 ## The scripted run, 2026-12-24
 
@@ -147,7 +150,9 @@ STUCK, which woke the lead. The lead named the bot and what was blocked, didn't 
 and gave the user the words to paste in that bot. This is the first time a stuck bot has been
 seen on any host. Typing to a bot, and the finish, weren't reached.
 
-Two runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
+## Codex terminal, real tasks, 2026-12-24
+
+Two of the runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
 ran through a server on its default local address, which gives the lead `create_thread` and
 `send_message_to_thread`.
 
@@ -160,6 +165,7 @@ ran through a server on its default local address, which gives the lead `create_
 - In the second run the README bot finished before the program existed, so the lead had to
   match them up.
 
+## Codex terminal, sub-agent fallback, 2026-12-24
 
 Two runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna at medium, connected with `--remote`. That
 setup has no `create_thread` or `send_message_to_thread`, so the lead said so and used
@@ -171,6 +177,39 @@ sub-agents.
 - **Second run, with the corrected notes.** The sub-agents started clean, and the lead used
   `wait_agent` until both were done, then began checking their files. 5 tests passed.
 - In both, the two sub-agents messaged each other about the program's exact output.
+
+## Hermes terminal, 2026-12-24
+
+The converter job again, with standing agents `code` and `docs`. "also do kelvin" was sent into the
+chat of `docs` on Windows, and to the lead on Linux. A command stood in for a person typing.
+
+- **Windows, DeepSeek V4.1 Flash, first run.** `docs` passed the words on and Kelvin reached the
+  code, tests and README. 38 tests passed. Hermes stopped the agents after four messages until the
+  user wrote "go ahead", and the lead's last report never showed on the user's screen.
+- **Second run, corrected notes.** The lead confirmed the user's words with Hermes's own export
+  command before acting. The four-message limit then refused the work, so **Kelvin was never added.**
+- **Third run, Nemotron 3.5 Lightning. It failed.** The lead cut the brief to one line. `docs`
+  invented commands, wrote about Kelvin though the program has none, and told nobody. The lead saw
+  the README was wrong and still reported the job complete.
+- **Linux, Solar Mini 4.5.** There was no `message_agent`, so the lead messaged each agent's chat with
+  the `hermes` command. It kept most of the brief, checked one agent's work before briefing the
+  other, and ran every README example. Asked directly, it had Kelvin added. 25 tests passed.
+
+The notes now have a short brief that sends agents to the skill for their rules, and tell the user
+about "go ahead" at the start. **Neither has been run to the end:** a try with Flint 1.1 was stopped after
+14 minutes, before it had briefed anyone.
+
+## OpenCode and OpenClaw, 2026-12-24
+
+The same job and message, once on each, with DeepSeek V4.1 Flash. Kelvin reached the code, tests and
+README on both: 48 tests passed on OpenCode and 37 on OpenClaw.
+
+**Found on OpenCode:** to check what the user had typed, the lead searched the computer and read
+OpenCode's own conversation database. It changed nothing. The skill now forbids that, and the notes
+give a command for it. The new wording has not been run.
+
+## Early check of the desktop app
+
 - One session started three others on Haiku. They questioned each other, messages woke
   idle ones, and they could be followed from a phone.
 - A session that another session had started could not start bots while the user was on
@@ -180,4 +219,4 @@ sub-agents.
 
 Three bots, a bot stuck on a real problem, a file
 conflict, the permission mode wording, Sonnet bots, the install command outside Claude Code, archiving at the end, saved agents, a real
-project, the Codex desktop app, and the Claude terminal, Hermes and OpenCode.
+project, the Codex and Hermes desktop apps, and the Claude terminal.

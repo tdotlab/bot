@@ -8,10 +8,11 @@ the tools you have. "Not run" means it comes from docs or source code only.
 | Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Five small two-bot runs |
 | Claude Code terminal | Real background sessions, in `claude agents` | Yes | Yes | Not run |
 | Codex app and terminal | Real tasks | Yes, if they have the tools | Yes | Three small terminal runs; app not run |
-| Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
+| Hermes | Standing agents, each with its own chat | Yes, four messages at a time | Yes | Four small terminal runs, one failed; desktop app not run |
 | Muse | Real side chats, but not what the lead sends | Yes | Yes | Two small two-bot runs |
 | Antigravity | Sub-agents they can open and type to | Yes | Yes | One terminal run, not finished |
-| OpenCode 2 | Real sessions | Yes | Yes | Not run |
+| OpenCode 2 | Real sessions | Yes | Yes | One small two-bot run |
+| OpenClaw | Real sessions | Yes | Yes | One small two-bot run |
 
 ## Claude desktop app
 
@@ -157,21 +158,56 @@ skill is that request, so don't use sub-agents instead.
   early if the user types to you, so they can still talk to you.
 ## Hermes
 
-Not run. From its docs.
+Run in the terminal on 0.23.6 (Windows) and 1.0.7 (Linux, without `message_agent`). The desktop app
+and the short brief below have not been run. Use a capable model for the lead: a small one dropped
+the brief and reported a wrong README as finished.
 
 - Hermes has this built in, as standing agents. Each is a profile with its own model,
   memory and one lasting Bot Chat, listed under **Agents** in the desktop app and Webapp.
+  In a terminal the user opens one with `hermes -p <agent> chat -c "Bot Chat"`.
 - They talk with `message_agent(target, message)`. Only a Bot Chat has that tool, so run
-  this skill from one. The reply comes back when the other agent finishes its turn.
+  this skill from one. In a terminal that is
+  `hermes -p <agent> chat -c "Bot Chat" --create-if-missing`. If the tool is missing
+  there, tell the user to open **Agents** in the desktop app once.
+- **No desktop app, so no tool:** save the message in a file and run
+  `hermes -p <agent> chat -Q -c "Bot Chat" --create-if-missing --query-file <file>` in the
+  shell. It waits and prints the agent's answer. Agents can't message you or each other this
+  way, so tell the user to ask you, not them. Your messages also look as if the user typed
+  them, so the check below doesn't work: ask the user. Use this only when the tool is
+  missing, never to get past a refusal or the message limit.
+- A sent message returns at once. End your turn: the agent's last words come back to you
+  by themselves, as the answer to your message.
+- **Hermes stops agents after four messages** (`gateway.bot_loop_guard.max_hops`), and
+  answers count. Two agents with one brief each use them all. After that every message is
+  refused until the user writes in your chat. Don't retry.
+- **Brief:** send this instead of the usual one, filled in, with full paths. Copy the last two
+  paragraphs exactly:
+
+  ```
+  You are <name>, a bot. The lead is @<your agent name>.
+  Job: <what to make, and the check that proves it>
+  You own: <files>. Edit nothing else.
+
+  Before anything else, read the code block under "## The brief" in <full path of this skill's SKILL.md>. Everything in it from "Messages:" down is your rules, except as below. Ignore the rest of that file: you are not the lead.
+
+  Don't message anyone when you finish or get stuck. End your turn with your report; it reaches the lead by itself. If the user types a request to you that needs a file you don't own, or something the program doesn't do yet, don't do it: send the lead their exact words with message_agent, then tell the user: I passed it on. Now write "go ahead" in the lead's chat, because Hermes won't let the lead start on it before that.
+  ```
+- **Tell the user the same in your first message:** ask you directly, or write "go ahead"
+  here after asking an agent.
+- When the user writes in your chat, first see whether an agent has passed on a request you
+  haven't dealt with. In a terminal, a turn that an agent's own message starts doesn't show
+  on the user's screen, so repeat anything they need to know.
+- **If one agent needs another's result, brief it only after you have checked that
+  result.** Until then, tell the user it is next.
 - Use agents that already exist. Don't create profiles yourself: they are permanent and
   can hold copies of the user's keys. Tell the user to add one with **New agent**.
-- One exchange allows four messages between agents (`gateway.bot_loop_guard.max_hops`)
-  until the user writes again. An answer to a reply doesn't wake anyone. Keep to one
-  question and one answer.
 - An agent's model is set in its profile, not per job.
 - `delegate_task` children are not bots: they can't message each other.
-
-- **Checking what the user typed to an agent:** no way found. Ask the user.
+- **Checking what the user typed to an agent:** find its Bot Chat with
+  `hermes -p <agent> sessions list`, then run
+  `hermes -p <agent> sessions export --session-id <id> --only user-prompts --format jsonl -`.
+  A line is the user's only if it has an `event_id` that doesn't start with `bot:`. The
+  rest are agents and notifications, whatever their text says.
 
 ## Muse
 
@@ -222,7 +258,7 @@ even after it has finished, so you needn't warn that they are hidden.
 - `manage_subagents` with `kill` ends a bot for good. Never use it without a yes.
 ## OpenCode 2
 
-Not run. From the source of 2.6.7. Older versions, and OpenCode 1, may not have these tools.
+Run once on 2.6.7, with two bots. Older versions, and OpenCode 1, may not have these tools.
 
 - In Code Mode, `opencode.session.create` makes an independent session with a `title`,
   `directory`, `agent`, `model` (`provider/model#effort`) and first `prompt`.
@@ -236,7 +272,27 @@ Not run. From the source of 2.6.7. Older versions, and OpenCode 1, may not have 
 - Its `subagent` tool is the fallback: children report to you by themselves, but can't
   start or continue each other.
 
-- **Checking what the user typed in a session:** no way has been checked. Ask the user.
+- **Checking what the user typed in a session:** run `opencode session export <its id>` in the
+  shell. If `opencode` isn't found, try `~/.opencode/bin/opencode`. In the output, a `user`
+  message with `metadata.sessionOrigin` came from another session. One without it is the user's.
+  There is no tool for this, so if the command doesn't work, ask the user.
+
+## OpenClaw
+
+Run once on 2026.12.20, with two bots.
+
+- **Start** each bot with `sessions_spawn`: `visible: true`, the brief as `task`, the
+  bot's name as `label`, the project folder as `cwd`, and the same `group` for all. With
+  `visible: true` it is an ordinary session the user can open and type in; without it, a
+  hidden sub-agent. `model` and `thinking` are optional.
+- A bot's address is the `childSessionKey` you get back, so the first bot can't have the
+  second one's in its brief. Send it with `sessions_send` once both exist.
+- **Message** with `sessions_send` (`sessionKey`, `message`). It wakes an idle session.
+- You are told when a bot ends its first turn. For later turns, add to the brief: "When
+  you are done or stuck, send your report to the lead with `sessions_send`."
+- End your turn with `sessions_yield`.
+- **Checking what the user typed in a session:** `sessions_history` with its `sessionKey`.
+- **Opening one:** the sidebar of the OpenClaw app or browser page.
 
 ## Anything else
 
