@@ -52,7 +52,7 @@ toy job each time. Not tested:
 - any job bigger than a toy
 - Sonnet bots, which are the default
 - the Claude Code terminal, Codex, Hermes, OpenCode or any other agent
-- the install command below
+- the install command below, outside Claude Code
 - the latest wording that keeps bots in your permission mode. In the last run they started
   in Manual mode and the user had to approve their actions by hand.
 

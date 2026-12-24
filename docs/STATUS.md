@@ -118,5 +118,5 @@ The same job and the same message, on Haiku 5.5 at medium. **It passed.**
 ## Not tested
 
 Three bots, a bot stuck on a real problem, a file
-conflict, the permission mode wording, Sonnet bots, the install command, archiving at the end, saved agents, a real
+conflict, the permission mode wording, Sonnet bots, the install command outside Claude Code, archiving at the end, saved agents, a real
 project, and every host but the desktop app.
