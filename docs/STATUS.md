@@ -1,10 +1,10 @@
 # Status
 
-Updated 2026-12-24. **Two small runs have passed, in the Claude desktop app.**
+Updated 2026-12-24. **Three small runs in the Claude desktop app. The third found a gap, not yet retested.**
 
 | Agent | State |
 | --- | --- |
-| Claude desktop app | Two tiny two-bot jobs passed, on Windows |
+| Claude desktop app | Three tiny two-bot jobs on Windows; one lost a user's request |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex | Not run. Notes from the source of 0.180.0 and the docs |
 | Hermes | Not run. Notes from the docs |
@@ -49,6 +49,25 @@ The lead ran the tests but did not read the code, and said so. Nobody caught tha
 file holding valid JSON of the wrong shape, such as `[1,2]`, crashes the program. One
 agent's check is not an independent review.
 
+## The interruption run, 2026-12-24
+
+A unit converter, on Haiku 5.5. The user typed requests to the lead and to a bot.
+
+- A request typed to the lead ("Also convert miles to kilometres") reached both bots, and
+  the test and README example were added.
+- **A request typed to a bot was lost.** The README bot took "Also convert miles to
+  kilometres" and "Also convert pounds to kilograms" for maths questions and messaged
+  nobody. The lead then told the user they hadn't asked for the pounds example.
+- The lead had rewritten the brief's message rules (message the lead only if STUCK) and
+  left out the other bot's address.
+- The lead offered to archive the bots and give them more work.
+- All 26 tests passed when rerun and both conversions worked. They were already in the
+  lead's plan before the user asked, so this doesn't show a bot building something new on
+  request.
+- The bots never messaged each other, so the crossed-message fix is still untested.
+
+The brief was changed for the lost request. **The new wording has not been run.**
+
 ## Also tried, without the skill
 
 - One session started three others on Haiku. They questioned each other, messages woke
@@ -59,5 +78,5 @@ agent's check is not an independent review.
 ## Not tested
 
 Three bots, a stuck or blocked bot, a file
-conflict, a user talking to a bot mid-job, archiving at the end, saved agents, a real
+conflict, a user's request to a bot that doesn't own the work (failed once), archiving at the end, saved agents, a real
 project, and every host but the desktop app.
