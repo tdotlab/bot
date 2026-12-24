@@ -5,7 +5,7 @@ the tools you have. "Not run" means it comes from docs or source code only.
 
 | Host | What the user sees | Bots message each other | A message wakes an idle bot | State |
 | --- | --- | --- | --- | --- |
-| Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Parts tried, no full run |
+| Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | One small two-bot run |
 | Claude Code terminal | Real background sessions, in `claude agents` | Yes | Yes | Not run |
 | Codex terminal | Real tasks | Yes, if they have the tools | Yes | Not run |
 | Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
@@ -31,7 +31,8 @@ with `ToolSearch`, along with `SendMessage`, `mcp__ccd_session_mgmt__get_session
   bot's message or report began.
 - **Lead from a session the user opened.** If another session started yours and the user
   is working from their phone, the app refuses to start any. Tell the user to run `/bot`
-  in a session of their own. Don't look for another way in.
+  in a session of their own. Don't look for another way in. A session the user opened can
+  start bots from the phone.
 
 **Addresses** are session ids, `local_...`. Get yours from `get_session` with `self`. A
 bot started earlier can't have the id of one started later, so put this in the brief:
@@ -51,6 +52,10 @@ yourself.
 
 **Watch for:**
 
+- A blocked action in a bot has to be approved by the user in that bot's session. Link it
+  and give the words to paste.
+- On a phone, `/bot` may not be recognised in a brand new session. Sending "hi" first
+  helps.
 - Keep every bot in your permission mode, which is the default. A message between a
   session that skips permission prompts and one that doesn't is held, and dropped after
   about five minutes, because the app can't show the question.

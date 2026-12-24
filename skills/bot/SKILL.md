@@ -41,7 +41,10 @@ If the user still wants bots, use bots.
 
 ## The brief
 
-A bot knows nothing but its brief. Fill this in and leave out lines that don't apply:
+A bot knows nothing but its brief. Fill in the `<>` parts and copy the rest as it is. You
+may drop a line about needing another bot when there is no such need. Keep everything from
+"The user may talk to you here" down, in every brief: that is what makes a bot someone
+the user can work with.
 
 ```
 You are <name>, one of <number> bots working for a lead session.
@@ -64,6 +67,8 @@ Messages:
 
 The user may talk to you here. Do what they say. If it changes your job or your
 files, tell the lead.
+If something you need is blocked or needs approval, don't work around it. Report
+STUCK with exactly what was blocked. Only the user can approve it, here.
 Don't commit, push, publish or delete anything unless this brief says so. Don't start
 other agents.
 End with a short report: DONE or STUCK, what you made, how you checked it, and what
@@ -79,6 +84,8 @@ which. Don't poll.
   confirm the bot stayed in its own files. Tell the user what you checked. If it is
   wrong, tell the bot exactly what.
 - **Stuck:** answer it if you can. If it is the user's call, ask them, and name the bot.
+- **Blocked:** you can't approve anything for a bot, and passing on the user's yes doesn't
+  either. Send the user to that bot's own session, with the words to paste there.
 - **Waiting:** see that the other bot knows it is needed. If two are waiting on each
   other, break the tie.
 

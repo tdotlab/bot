@@ -12,7 +12,7 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**It has never been run.** See [docs/STATUS.md](docs/STATUS.md).
+**Early: only one tiny two-bot job has been run.** See [docs/STATUS.md](docs/STATUS.md).
 
 ## Which one do I want?
 
@@ -32,7 +32,13 @@ one can't do.
 
 **In the Claude desktop app, run `/bot` in a session you opened yourself.** If another
 session started yours and you are on your phone (Remote Control), the app can refuse to
-start the bots.
+start the bots. A session you opened yourself works from the phone too.
+
+**On a phone,** `/bot` may not be recognised as a command until the session has started.
+Send "hi" first, then `/bot`. Seen in the Claude mobile app; the cause isn't known.
+
+**You approve for each bot.** If a bot's action is blocked, the lead can't approve it.
+Answer in that bot's own session.
 
 It is plain Markdown, with no script or server. Every bot is a full session, so it uses
 many more tokens than one agent.
