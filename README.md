@@ -12,7 +12,7 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only four tiny two-bot jobs have been run.** See [docs/STATUS.md](docs/STATUS.md).
+**Early: only five tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
 
 ## Which one do I want?
 
@@ -43,13 +43,31 @@ Answer in that bot's own session.
 It is plain Markdown, with no script or server. Every bot is a full session, so it uses
 many more tokens than one agent.
 
+## What hasn't been tested
+
+All five runs were in the Claude desktop app on Windows, with Haiku 5.5: two bots and a
+toy job each time. Not tested:
+
+- three bots, a bot stuck on a real problem, or two bots wanting one file
+- any job bigger than a toy
+- Sonnet bots, which are the default
+- the Claude Code terminal, Codex, Hermes, OpenCode or any other agent
+- the install command below
+- the latest wording that keeps bots in your permission mode. In the last run they started
+  in Manual mode and the user had to approve their actions by hand.
+
+A lead also doesn't always copy the brief as written. Details are in
+[docs/STATUS.md](docs/STATUS.md).
+
 ## Install
 
-Put `skills/bot` where your agent looks for skills:
+Claude Code, Codex, OpenCode and [others](https://github.com/vercel-labs/skills):
 
-- **Claude:** `~/.claude/skills/bot`
-- **Hermes:** add the full path of this repo's `skills` folder to `skills.external_dirs`
-  in the config
-- **Others:** your agent's own skills folder
+```sh
+npx skills add tdotlab/bot -g
+```
+
+Hermes: clone [the repo](https://github.com/tdotlab/bot) and add the full path of its
+`skills` folder to `skills.external_dirs` in `~/.hermes/config.yaml`.
 
 Then start a new session.

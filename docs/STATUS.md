@@ -1,10 +1,10 @@
 # Status
 
-Updated 2026-12-24. **Four small runs in the Claude desktop app. The fourth found a gap, not yet retested.**
+Updated 2026-12-24. **Five small runs in the Claude desktop app. The fifth passed.**
 
 | Agent | State |
 | --- | --- |
-| Claude desktop app | Four tiny two-bot jobs on Windows; two didn't carry out a request typed to a bot |
+| Claude desktop app | Five tiny two-bot jobs on Windows; the last passed the request test |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex | Not run. Notes from the source of 0.180.0 and the docs |
 | Hermes | Not run. Notes from the docs |
@@ -81,8 +81,32 @@ bot that owned only the README.
   own design to the request.
 - The Celsius and Fahrenheit part worked: 15 tests passed when rerun.
 
-Now only the lead gets the request, checks the bot's session for the user's own words, and
-then acts. **The new wording has not been run.**
+After this, only the lead gets the request, checks the bot's session for the user's own
+words, and then acts.
+
+## The second retest, 2026-12-24
+
+The same job and the same message, on Haiku 5.5 at medium. **It passed.**
+
+- The user typed "also do kelvin" only to the README bot. It sent those words to the lead
+  and said so.
+- The lead found the message in that bot's session and gave the converter bot the work.
+  The user was never asked to repeat it.
+- Kelvin was added to the code, tests and README. All 23 tests passed when rerun, and the
+  conversions and below-absolute-zero errors worked by hand.
+- The README bot saw an outdated docstring in the other bot's file and reported it without
+  editing it. The lead had the owner fix it.
+- The lead checked the files, said what it had not verified, and offered to archive the bots.
+- Messages did not cross: the README bot waited without asking, and the converter bot told it
+  when the files were ready, then again after adding Kelvin.
+
+**Found:**
+
+- Both bots started in Manual permission mode, so the user approved their actions by hand.
+  The host notes now say to leave the mode unset. **No run has used that yet.**
+- The lead again rewrote parts of the brief. Among other things it cut "Only the user can
+  approve it, here." and the instruction to quote the user's request in the report. No harm
+  this time.
 
 ## Also tried, without the skill
 
@@ -93,6 +117,6 @@ then acts. **The new wording has not been run.**
 
 ## Not tested
 
-Three bots, a stuck or blocked bot, a file
-conflict, a user's request to a bot that doesn't own the work (failed twice), archiving at the end, saved agents, a real
+Three bots, a bot stuck on a real problem, a file
+conflict, the permission mode wording, Sonnet bots, the install command, archiving at the end, saved agents, a real
 project, and every host but the desktop app.

@@ -5,7 +5,7 @@ the tools you have. "Not run" means it comes from docs or source code only.
 
 | Host | What the user sees | Bots message each other | A message wakes an idle bot | State |
 | --- | --- | --- | --- | --- |
-| Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Four small two-bot runs |
+| Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Five small two-bot runs |
 | Claude Code terminal | Real background sessions, in `claude agents` | Yes | Yes | Not run |
 | Codex terminal | Real tasks | Yes, if they have the tools | Yes | Not run |
 | Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
