@@ -1,10 +1,10 @@
 # Status
 
-Updated 2026-12-24. **Three small runs in the Claude desktop app. The third found a gap, not yet retested.**
+Updated 2026-12-24. **Four small runs in the Claude desktop app. The fourth found a gap, not yet retested.**
 
 | Agent | State |
 | --- | --- |
-| Claude desktop app | Three tiny two-bot jobs on Windows; one lost a user's request |
+| Claude desktop app | Four tiny two-bot jobs on Windows; two didn't carry out a request typed to a bot |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex | Not run. Notes from the source of 0.180.0 and the docs |
 | Hermes | Not run. Notes from the docs |
@@ -68,6 +68,22 @@ A unit converter, on Haiku 5.5. The user typed requests to the lead and to a bot
 
 The brief was changed for the lost request. **The new wording has not been run.**
 
+## The first retest, 2026-12-24
+
+A Celsius and Fahrenheit converter, on Haiku 5.5. The user typed "also do kelvin" to the
+bot that owned only the README.
+
+- That bot passed it to the converter bot and the lead, quoted it, and told the user who
+  had it. That part of the fix worked.
+- **Kelvin was never added.** The lead couldn't confirm the user had asked, told both bots
+  to hold, and asked the user to say it again. The converter bot waited too.
+- The bots sent each other several proposals and hold notes, and the README bot added its
+  own design to the request.
+- The Celsius and Fahrenheit part worked: 15 tests passed when rerun.
+
+Now only the lead gets the request, checks the bot's session for the user's own words, and
+then acts. **The new wording has not been run.**
+
 ## Also tried, without the skill
 
 - One session started three others on Haiku. They questioned each other, messages woke
@@ -78,5 +94,5 @@ The brief was changed for the lost request. **The new wording has not been run.*
 ## Not tested
 
 Three bots, a stuck or blocked bot, a file
-conflict, a user's request to a bot that doesn't own the work (failed once), archiving at the end, saved agents, a real
+conflict, a user's request to a bot that doesn't own the work (failed twice), archiving at the end, saved agents, a real
 project, and every host but the desktop app.

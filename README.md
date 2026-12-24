@@ -12,7 +12,7 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only three tiny two-bot jobs have been run.** See [docs/STATUS.md](docs/STATUS.md).
+**Early: only four tiny two-bot jobs have been run.** See [docs/STATUS.md](docs/STATUS.md).
 
 ## Which one do I want?
 

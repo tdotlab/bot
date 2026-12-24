@@ -15,6 +15,9 @@ All from 2026-12-24.
   Sending the list round afterwards would cost every bot a turn.
 - **Bots message each other directly.** Sending everything through the lead would double
   the messages and fill the lead's context.
+- **A request typed to the wrong bot goes through the lead, which reads that bot's session.**
+  A bot's word alone could be wrong or made up, and asking the user again defeats the point.
+  It covers ordinary work only, never approval of anything blocked or hard to undo.
 - **One shared folder, one owner per file.** Bots often need to read each other's work.
   Nothing enforces ownership, so the lead checks.
 - **No run folder.** The sessions are the record. The catch: a new lead has to read them
