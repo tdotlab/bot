@@ -61,7 +61,9 @@ yourself.
   and give the words to paste.
 - On a phone, `/bot` may not be recognised in a brand new session. Sending "hi" first
   helps.
-- Keep every bot in your permission mode, which is the default. A message between a
+- Leave `permission_mode` out of `start_session`, so each bot inherits your mode. Passing
+  `"default"` puts a bot in Manual mode, where the user approves its actions by hand. Never
+  give a bot a higher mode than yours; that is the user's choice. A message between a
   session that skips permission prompts and one that doesn't is held, and dropped after
   about five minutes, because the app can't show the question.
 - `archive_session` may not ask the user in auto mode. Get the yes yourself.
@@ -81,8 +83,8 @@ Not run. Best first:
    `claude attach <name>`. Address them by name with `SendMessage`, and add
    `notify_when_idle: true` to hear when one stops. In a Git repo each bot moves to its own
    worktree before editing, so they can't see each other's changes and someone has to
-   merge. Outside Git they share the folder. They start in the user's default permission
-   mode, not yours.
+   merge. Outside Git they share the folder. They start in the permission mode set in
+   the user's settings, not yours.
 2. **Agent teams**, if `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` was set before this session
    began. Start each bot with the `Agent` tool and a `name`. The user picks one in the
    panel under the prompt to read it and type to it. Teammates share the folder, and
