@@ -1,12 +1,16 @@
 # Status
 
-Updated 2026-12-24. **Five small runs in the Claude desktop app. The fifth passed.**
+Updated 2026-12-24. **Small runs only: five in the Claude desktop app, two on Muse, and
+four in the Codex terminal. The last on each finished the job.**
 
 | Agent | State |
 | --- | --- |
 | Claude desktop app | Five tiny two-bot jobs on Windows; the last passed the request test |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
-| Codex | Not run. Notes from the source of 0.180.0 and the docs |
+| Codex terminal, real tasks | Two tiny two-bot jobs. The brief gets cut down |
+| Codex desktop app | Not run. Notes from the app 26.1123 |
+| Codex, sub-agent fallback | Two tiny two-bot jobs in the terminal |
+| Muse | Two tiny two-bot jobs; both the request test and the finish passed |
 | Hermes | Not run. Notes from the docs |
 | OpenCode 2 | Not run. Notes from the source of 2.6.7 and the docs |
 
@@ -108,8 +112,58 @@ The same job and the same message, on Haiku 5.5 at medium. **It passed.**
   approve it, here." and the instruction to quote the user's request in the report. No harm
   this time.
 
-## Also tried, without the skill
+## Muse, 2026-12-24
 
+Two runs on Spark 1.3, with two side chats each and the lead in a third. The lead read the
+skill and a draft of the Muse notes.
+
+**First run, a temperature converter.** "also do kelvin" was typed into the README bot's chat.
+
+- The README bot sent the lead those words. That woke it. It found them in the bot's chat,
+  marked as the user's, and gave the converter bot the work. Kelvin reached the code, tests
+  and README, and 14 tests passed.
+- **Bots that ended a turn did not wake the lead.** Five finished turns went unnoticed. The
+  notes now have each bot message its report to the lead.
+
+**Second run, miles and kilometres, with the corrected notes. It passed.** Both reports woke
+the lead. It ran the 10 tests and every README example, listed what nobody had checked, and
+offered to archive the bots.
+
+**No fair comparison without the skill.** The same job was run with a plain request and no
+skill, and it went just as well. But the agent said it had remembered the method from the
+earlier runs. Muse has side chats and messages built in, so the skill may only save someone
+from learning how to use them together.
+
+These results are the lead's own account and the output it printed. The files are on Muse's
+machine and were not opened separately.
+
+## Codex terminal, real tasks, 2026-12-24
+
+Two runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
+ran through a server on its default local address, which gives the lead `create_thread` and
+`send_message_to_thread`.
+
+- **The lead started two separate tasks itself in both runs.** Codex's automatic reviewer
+  approved them in the first; the second wasn't checked. The bots messaged each other or the
+  lead, the lead waited with `wait_threads`, then ran the tests and compared the README with
+  the program. 8 and 6 tests passed.
+- **The lead rewrote the brief to fit the 1,000-byte prompt and dropped the rules about the
+  user talking to a bot.** It did so again after the notes said to put the brief in a file.
+  Not fixed.
+- In the second run the README bot finished before the program existed, so the lead had to
+  match them up.
+- Not tried: typing to a bot, the desktop app, a phone.
+
+Two runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna at medium, connected with `--remote`. That
+setup has no `create_thread` or `send_message_to_thread`, so the lead said so and used
+sub-agents.
+
+- **First run: the lead ended its turn and never came back.** Both sub-agents finished and
+  nobody checked their work. It had also passed on its whole conversation to them. The files
+  were fine: 6 tests passed.
+- **Second run, with the corrected notes.** The sub-agents started clean, and the lead used
+  `wait_agent` until both were done, then began checking their files. 5 tests passed.
+- In both, the two sub-agents messaged each other about the program's exact output.
 - One session started three others on Haiku. They questioned each other, messages woke
   idle ones, and they could be followed from a phone.
 - A session that another session had started could not start bots while the user was on
@@ -119,4 +173,4 @@ The same job and the same message, on Haiku 5.5 at medium. **It passed.**
 
 Three bots, a bot stuck on a real problem, a file
 conflict, the permission mode wording, Sonnet bots, the install command outside Claude Code, archiving at the end, saved agents, a real
-project, and every host but the desktop app.
+project, the Codex desktop app, and the Claude terminal, Hermes and OpenCode.

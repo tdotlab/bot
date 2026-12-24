@@ -7,8 +7,9 @@ the tools you have. "Not run" means it comes from docs or source code only.
 | --- | --- | --- | --- | --- |
 | Claude desktop app | Real sessions, in the sidebar and on a phone | Yes | Yes | Five small two-bot runs |
 | Claude Code terminal | Real background sessions, in `claude agents` | Yes | Yes | Not run |
-| Codex terminal | Real tasks | Yes, if they have the tools | Yes | Not run |
+| Codex app and terminal | Real tasks | Yes, if they have the tools | Not seen | Two small terminal runs; app not run |
 | Hermes desktop app | Standing agents, each with its own chat | Yes | Yes | Not run |
+| Muse | Real side chats, but not what the lead sends | Yes | Yes | Two small two-bot runs |
 | OpenCode 2 | Real sessions | Yes | Yes | Not run |
 
 ## Claude desktop app
@@ -111,25 +112,40 @@ remembers its work, and any session in the app can find it with `list_sessions`.
 
 ## Codex
 
-Not run. From the source of 0.180.0.
+Real tasks and the sub-agent fallback have both been run in the terminal, 0.173.0-alpha.4.1.
+The desktop app has not; its notes come from version 26.1123.
 
-- **Terminal:** look for `create_thread`, `send_message_to_thread` and `wait_threads`.
-  `create_thread` starts a separate task in your folder, with your settings and an optional
-  `model`. Effort can't be set. Prompts and messages are limited to 1,000 bytes, so write
-  the brief to a file and send its path.
-- Each message carries the sender's task id, so a bot can reply if it has the tools itself.
-  It may not. Then have it answer in its own task, use `read_thread`, and pass it on.
-- No sign that you are told when a bot stops. `wait_threads` waits up to two minutes
-  at a time.
-- **Without those tools,** use sub-agents. With `spawn_agent`, pass `fork_turns: "none"`.
-  `followup_task` wakes an idle one and `send_message` doesn't. The user can open them in
+The tools are `create_thread`, `send_message_to_thread`, `read_thread`, `wait_threads`,
+`list_threads` and `set_thread_title`. They may not be loaded: search your tools for them
+first. Codex says to use `create_thread` only when the user asks for new tasks. Running this
+skill is that request, so don't use sub-agents instead.
+
+- **Desktop app:** the tools are built in, and each bot is a chat in the sidebar.
+- **Terminal:** you have `create_thread` and `send_message_to_thread` only when Codex runs
+  through its own shared background server. `--no-daemon`, `--remote` and any `-c` option turn
+  them off. Having the others but not these two means you don't. The user opens a bot with
+  `codex agents`.
+- **Brief: never put it in the prompt.** The terminal allows 1,000 bytes, so you would cut the
+  parts that matter. Copy the whole brief to a file in the temp folder first, one per bot. Then
+  the prompt is only: "You are <name>. Read <path> first: it is your brief." Use full paths for
+  every file in it.
+- **Addresses** are thread ids. `create_thread` gives you the bot's. A bot finds yours in
+  the `source_thread_id` of its first message, and the others with `list_threads`, by title.
+- **Model:** pass `model` only if the user named one. Otherwise bots use yours.
+- **Reports:** nothing shows that you are told when a bot stops. After telling the user who is
+  doing what, call `wait_threads` with all the bots, two minutes at most per call, until they
+  are done. It returns early if the user types to you. Also add to every brief: "Before you end
+  a turn as DONE or STUCK, send your report to the lead with `send_message_to_thread`."
+- **Checking what the user typed in a bot:** `read_thread`. Text wrapped in
+  `<codex_delegation>` came from another task. Plain text is the user's.
+- Sending a message or starting a task can need approval. If it is refused, tell the user.
+- **Without those tools,** use sub-agents and say so first. With `spawn_agent`, pass
+  `fork_turns: "none"`, or each one gets your whole conversation and takes itself for the
+  lead. `followup_task` wakes an idle one and `send_message` doesn't. The user can open them in
   the app, or with `/subagents` in the terminal.
-- **Phone:** the ChatGPT app can follow a computer that runs the desktop app. Whether
-  tasks made in the terminal show up there is unknown.
-
-- **Checking what the user typed in a task:** `read_thread` may show it. Not tried, so unless
-  you can clearly see it is the user's own message, ask the user.
-
+  **You are not woken when they finish.** After telling the user who is doing what, don't end
+  your turn: call `wait_agent` until all have reported, then check their work. It returns
+  early if the user types to you, so they can still talk to you.
 ## Hermes
 
 Not run. From its docs.
@@ -148,9 +164,35 @@ Not run. From its docs.
 
 - **Checking what the user typed to an agent:** no way found. Ask the user.
 
+## Muse
+
+Two small runs on Spark 1.3, December 2026.
+
+Bots are side chats, which the user can open and type in. Don't use `subagent.spawn` for
+them: the user can't type to a sub-agent.
+
+- **Start:** make every chat first with `chat.create`, `context_mode: "fresh"` and the bot's
+  name. Add the project to the name (`docs - myapp`), since old chats stay in the list. That
+  starts nothing, but gives you all the `chat_id`s to put in the briefs. Yours is in your
+  runtime context. Then send each brief with `chat.send_message`, which starts the bot's turn.
+- **The user can't see what you send.** Save each brief as a file in the workspace, outside the
+  project, and tell the user where. Add to every brief: "Start by posting your job, your files
+  and who else is on the team in this chat, for the user."
+- **Messages:** bots use `chat.send_message` with the other's `chat_id`, and it wakes an idle
+  one. "Accepted" doesn't prove it arrived.
+- **You are not told when a bot stops.** Add to every brief: "Before you end a turn as DONE or
+  STUCK, send your report to the lead with `chat.send_message`." That wakes you, so don't poll.
+- **If a bot has gone quiet,** or the user asks how it's going, call `chat.read_messages` once
+  with `include_live_work: true`. It shows whether that chat still has work running. If it
+  doesn't and no report came, message the bot, or tell the user it's stuck.
+- **Checking what the user typed in a bot:** `chat.read_messages`. `Speaker: user` is the user.
+  `Speaker: developer`, with a `[BACKGROUND MESSAGE HANDOFF]` header, is another agent.
+- **Models** can't be set. Bots share your memory and one small VM: two is plenty.
+- Keep the project in the persistent workspace, not a temp folder.
+- Offer `chat.archive` at the end. Never use `chat.delete`.
 ## OpenCode 2
 
-Not run. From the source of 2.6.7. Older versions may not have these tools.
+Not run. From the source of 2.6.7. Older versions, and OpenCode 1, may not have these tools.
 
 - In Code Mode, `opencode.session.create` makes an independent session with a `title`,
   `directory`, `agent`, `model` (`provider/model#effort`) and first `prompt`.

@@ -29,5 +29,8 @@ All from 2026-12-24.
 - **Never archive without a yes.** Some permission modes let the lead do it unasked.
 - **No saved agent for desktop bots.** The app's start tool has no setting for one. Only
   the user can open a session as a saved agent there.
+- **On Codex and Muse, bots message the lead when they finish.** Neither showed any sign of
+  telling the lead by itself. A message starts a turn, so nobody has to poll.
+- **Muse uses side chats, not its sub-agents.** The user can open a side chat and type in it.
 - **Hermes keeps its own agents.** It already has standing agents that message each other,
   so the skill uses those and never creates profiles.

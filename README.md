@@ -12,7 +12,7 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only five tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
+**Early: only eleven tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
 
 ## Which one do I want?
 
@@ -27,7 +27,7 @@ Bot has no independent checker. The lead looks at the work, and that is all.
 ## Where it works
 
 It is written for the Claude desktop app first, with notes for the Claude Code terminal,
-Codex, Hermes and OpenCode. [The host notes](skills/bot/references/hosts.md) say what each
+Codex, Hermes, Muse and OpenCode. [The host notes](skills/bot/references/hosts.md) say what each
 one can't do.
 
 **In the Claude desktop app, run `/bot` in a session you opened yourself.** If another
@@ -45,18 +45,22 @@ many more tokens than one agent.
 
 ## What hasn't been tested
 
-All five runs were in the Claude desktop app on Windows, with Haiku 5.5: two bots and a
-toy job each time. Not tested:
+Five runs were in the Claude desktop app on Windows with Haiku 5.5, two on Muse, and four in the
+Codex terminal: two with separate tasks, two with its sub-agents as a fallback. Each was two
+bots and a toy job. Not tested:
 
 - three bots, a bot stuck on a real problem, or two bots wanting one file
 - any job bigger than a toy
 - Sonnet bots, which are the default
-- the Claude Code terminal, Codex, Hermes, OpenCode or any other agent
+- the Codex desktop app, or typing to a bot in Codex
+- whether it beats a plain request on Muse, which already has chats that message each other
+- the Claude Code terminal, Hermes, OpenCode or any other agent
 - the install command below, outside Claude Code
 - the latest wording that keeps bots in your permission mode. In the last run they started
   in Manual mode and the user had to approve their actions by hand.
 
-A lead also doesn't always copy the brief as written. Details are in
+A lead also doesn't always copy the brief as written. In Codex it cut out the rules about you
+talking to a bot. Details are in
 [docs/STATUS.md](docs/STATUS.md).
 
 ## Install
