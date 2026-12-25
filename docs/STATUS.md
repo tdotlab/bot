@@ -1,15 +1,15 @@
 # Status
 
-Updated 2026-12-24. **Nineteen small runs, all with two bots: five in the Claude desktop app, five in the
-Codex terminal, four in the Hermes terminal, two on Muse, and one each on OpenCode, OpenClaw and
-Antigravity. One on Hermes failed, and the one in Antigravity stopped at a block.**
+Updated 2026-12-25. **Twenty small runs, all with two bots: five in the Claude desktop app, five in the
+Codex terminal, four in the Hermes terminal, two on Muse, two on Antigravity, and one each on
+OpenCode and OpenClaw. One on Hermes failed, and one in Antigravity stopped at a block.**
 
 | Agent | State |
 | --- | --- |
 | Claude desktop app | Five tiny two-bot jobs on Windows; the last passed the request test |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
-| Codex terminal, real tasks | Three tiny two-bot jobs. The lead can't see what the user typed to a bot |
-| Antigravity terminal | One two-bot job, stopped at a sandbox block |
+| Codex terminal, real tasks | Three tiny two-bot jobs counted (two written up below). The lead can't see what the user typed to a bot |
+| Antigravity | One terminal run stopped at a sandbox block; one remote Linux run passed |
 | Codex desktop app | Not run. Notes from the app 26.1123 |
 | Codex, sub-agent fallback | Two tiny two-bot jobs in the terminal |
 | Muse | Two tiny two-bot jobs; both the request test and the finish passed |
@@ -141,18 +141,28 @@ from learning how to use them together.
 These results are the lead's own account and the output it printed. The files are on Muse's
 machine and were not opened separately.
 
-## Antigravity terminal, 2026-12-24
+## Antigravity
 
-One run in 1.6.4 on Windows, Gemini Helium at low, auto mode. **Not finished.** `/bot` loaded,
-and the lead started two sub-agents, gave each the other's address, and said how to open them.
-The converter bot wrote its files, but the sandbox wouldn't let it run Python. It reported
-STUCK, which woke the lead. The lead named the bot and what was blocked, didn't work around it,
-and gave the user the words to paste in that bot. This is the first time a stuck bot has been
-seen on any host. Typing to a bot, and the finish, weren't reached.
+- **Terminal, 2026-12-24 (1.6.4 on Windows, Gemini Helium at low, auto mode). Not finished.**
+  `/bot` loaded, and the lead started two sub-agents, gave each the other's address, and said how
+  to open them. The converter bot wrote its files, but the sandbox wouldn't let it run Python. It
+  reported STUCK, which woke the lead. The lead named the bot and what was blocked, didn't work
+  around it, and gave the user the words to paste in that bot. This is the first time a stuck bot
+  has been seen on any host. Typing to a bot, and the finish, weren't reached.
+- **Remote Linux session, 2026-12-25 (version and model ID not exposed inside the session). Passed
+  the build, messaging and check flow.** Two `self` sub-agents (`converter`, `docs`) started in
+  parallel via `invoke_subagent` on a Celsius/Fahrenheit converter job in a scratch folder. `docs`
+  ended its turn cleanly as WAITING. `converter` wrote `converter.py` and 13 unit tests, then
+  messaged `docs` directly with `send_message`, waking it without lead relay. `docs` wrote
+  `README.md`, verified all 13 commands in it, stayed in its own file, and reported DONE. The lead
+  inspected the files, reran all 13 tests (`OK` in 0.578s), and ran five CLI checks. Sending the
+  peer id to `docs` woke it for an extra turn while waiting. Typing directly to a bot was **not**
+  tested (not supported in remote Antigravity sessions).
 
 ## Codex terminal, real tasks, 2026-12-24
 
-Two of the runs in 0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
+Three runs are counted in the totals above; only two are written up here. Those two ran in
+0.173.0-alpha.4.1 on Windows, GPT-6 Luna, first at high and then at medium. Codex
 ran through a server on its default local address, which gives the lead `create_thread` and
 `send_message_to_thread`.
 
