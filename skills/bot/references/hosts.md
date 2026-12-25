@@ -76,10 +76,11 @@ yourself.
 
 Not run. Best first:
 
-1. **Background sessions.** Run in the shell, once per bot:
+1. **Background sessions.** Write each brief to a file first. Inside the quotes, the shell
+   would act on any `$`, quote or backtick in it. Then run in the shell, once per bot:
 
    ```
-   claude --bg --name api --model sonnet --effort medium "<brief>"
+   claude --bg --name api --model sonnet --effort medium "Read <full path to the brief> and do what it says."
    ```
 
    Each is a full session. The user sees them all with `claude agents` and opens one with
@@ -156,6 +157,7 @@ skill is that request, so don't use sub-agents instead.
   **You are not woken when they finish.** After telling the user who is doing what, don't end
   your turn: call `wait_agent` until all have reported, then check their work. It returns
   early if the user types to you, so they can still talk to you.
+
 ## Hermes
 
 Run in the terminal on 0.23.6 (Windows) and 1.0.7 (Linux, without `message_agent`). The desktop app
@@ -235,6 +237,7 @@ them: the user can't type to a sub-agent.
 - **Models** can't be set. Bots share your memory and one small VM: two is plenty.
 - Keep the project in the persistent workspace, not a temp folder.
 - Offer `chat.archive` at the end. Never use `chat.delete`.
+
 ## Antigravity
 
 One unfinished run in the 1.6.4 terminal: starting bots and hearing that one was stuck both
@@ -256,6 +259,7 @@ even after it has finished, so you needn't warn that they are hidden.
 - **Model:** leave `Model` out unless the user named one.
 - Don't use its `swarm` tool for this. That is its own `/swarm`.
 - `manage_subagents` with `kill` ends a bot for good. Never use it without a yes.
+
 ## OpenCode 2
 
 Run once on 2.6.7, with two bots. Older versions, and OpenCode 1, may not have these tools.
