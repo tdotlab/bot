@@ -10,7 +10,7 @@ the tools you have. "Not run" means it comes from docs or source code only.
 | Codex app and terminal | Real tasks | Yes, if they have the tools | Yes | Three small terminal runs; app not run |
 | Hermes | Standing agents, each with its own chat | Yes, four messages at a time | Yes | Four small terminal runs, one failed; desktop app not run |
 | Muse | Real side chats, but not what the lead sends | Yes | Yes | Two small two-bot runs |
-| Antigravity | Sub-agents they can open and type to | Yes | Yes | One terminal run, not finished |
+| Antigravity | Sub-agents only (no separate sessions); local can be typed to, remote/mobile cannot | Yes | Yes | Not tested as real sessions. Sub-agent runs: one unfinished terminal, one remote Linux fallback |
 | OpenCode 2 | Real sessions | Yes | Yes | One small two-bot run |
 | OpenClaw | Real sessions | Yes | Yes | One small two-bot run |
 
@@ -237,23 +237,32 @@ them: the user can't type to a sub-agent.
 - Offer `chat.archive` at the end. Never use `chat.delete`.
 ## Antigravity
 
-One unfinished run in the 1.6.4 terminal: starting bots and hearing that one was stuck both
-worked. The rest is from its tool descriptions and Google's docs, December 2026.
+Antigravity has no tool here to start separate top-level sessions — only sub-agents. That makes
+it a fallback, not true Bot sessions. One unfinished terminal sub-agent run (1.6.4) and one
+remote Linux sub-agent fallback run (version and model ID not exposed inside the session). The
+rest is from Antigravity's tool descriptions and public docs (`antigravity.google/docs/subagents/`),
+checked December 2026.
 
-Bots are sub-agents. Unlike most hosts, the user can open one's conversation and type to it,
-even after it has finished, so you needn't warn that they are hidden.
+In a **local** App or CLI session, the user can open a sub-agent's conversation and type to it,
+even after it has finished (closest to Bot sessions). **In a remote conversation, on mobile, or
+after a sub-agent is killed, the user can't message it directly** (transcripts are read-only
+there) — it behaves like hidden sub-agents, so warn the user before starting (or don't run Bot
+there).
 
-- **Start** each bot with `invoke_subagent`. `Role` is its name and `Prompt` is the whole brief.
-  It returns a `conversationId`.
+- **Start** each bot with `invoke_subagent`. Pass `TypeName` (e.g. `"self"`), `Role` (its
+  name), and `Prompt` (the whole brief). It returns a `conversationId`.
 - **Addresses** are those ids. You get one only after starting a bot, so start them all, then
-  use `send_message` to give each bot the others' ids. Say so in the brief.
+  use `send_message` to give each bot the others' ids. Say so in the brief. Sending the peer
+  id to a bot that only waits wakes it for an extra turn; send it only when it may need to
+  ask.
 - **Messages:** `send_message` with `Recipient` and `Message`. It wakes an idle bot.
 - **You are told when a bot finishes or is blocked,** so end your turn and don't poll.
-- **How the user talks to a bot:** in the app, click it in the conversation or in the
-  Subagents list. In the terminal, type `@name message`, or `/agents` to open it. Tell them
-  the exact name to use.
+- **How the user talks to a bot (local only):** in the app, click it in the conversation or
+  in the Subagents list. In the terminal, type `@name message`, or `/agents` to open it. Tell
+  them the exact name to use.
 - **Checking what the user typed in a bot:** no way has been checked. Ask the user.
-- **Model:** leave `Model` out unless the user named one.
+- **Model:** leave `Model` out (`inherit`) unless the user named one (`flash_lite`, `flash`,
+  or `pro`).
 - Don't use its `swarm` tool for this. That is its own `/swarm`.
 - `manage_subagents` with `kill` ends a bot for good. Never use it without a yes.
 ## OpenCode 2
