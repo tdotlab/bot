@@ -1,15 +1,17 @@
 # Status
 
-Updated 2026-12-25. **Twenty small runs, all with two bots: five in the Claude desktop app, five in the
-Codex terminal, four in the Hermes terminal, two on Muse, two on Antigravity, and one each on
-OpenCode and OpenClaw. One on Hermes failed, and one in Antigravity stopped at a block.**
+Updated 2026-12-25. **Nineteen small two-bot runs from 2026-12-24: five in the Claude desktop
+app, five in the Codex terminal, four in the Hermes terminal, two on Muse, and one each on
+OpenCode, OpenClaw and Antigravity. One on Hermes failed, and the one in Antigravity stopped at a
+block. One additional remote Linux Antigravity run (2026-12-25) used sub-agents only and is not
+counted as a real Bot session test.**
 
 | Agent | State |
 | --- | --- |
 | Claude desktop app | Five tiny two-bot jobs on Windows; the last passed the request test |
 | Claude Code terminal | Not run. Notes from the docs; the flags exist in 2.1.358 |
 | Codex terminal, real tasks | Three tiny two-bot jobs counted (two written up below). The lead can't see what the user typed to a bot |
-| Antigravity | One terminal run stopped at a sandbox block; one remote Linux run passed |
+| Antigravity (sub-agents only) | One terminal run stopped at a sandbox block; one remote Linux sub-agent fallback (not real sessions) |
 | Codex desktop app | Not run. Notes from the app 26.1123 |
 | Codex, sub-agent fallback | Two tiny two-bot jobs in the terminal |
 | Muse | Two tiny two-bot jobs; both the request test and the finish passed |
@@ -149,15 +151,15 @@ machine and were not opened separately.
   reported STUCK, which woke the lead. The lead named the bot and what was blocked, didn't work
   around it, and gave the user the words to paste in that bot. This is the first time a stuck bot
   has been seen on any host. Typing to a bot, and the finish, weren't reached.
-- **Remote Linux session, 2026-12-25 (version and model ID not exposed inside the session). Passed
-  the build, messaging and check flow.** Two `self` sub-agents (`converter`, `docs`) started in
-  parallel via `invoke_subagent` on a Celsius/Fahrenheit converter job in a scratch folder. `docs`
-  ended its turn cleanly as WAITING. `converter` wrote `converter.py` and 13 unit tests, then
-  messaged `docs` directly with `send_message`, waking it without lead relay. `docs` wrote
-  `README.md`, verified all 13 commands in it, stayed in its own file, and reported DONE. The lead
-  inspected the files, reran all 13 tests (`OK` in 0.578s), and ran five CLI checks. Sending the
-  peer id to `docs` woke it for an extra turn while waiting. Typing directly to a bot was **not**
-  tested (not supported in remote Antigravity sessions).
+- **Remote Linux session, 2026-12-25 (version and model ID not exposed inside the session).
+  Sub-agent fallback only — not real Bot sessions.** Two `self` sub-agents (`converter`, `docs`)
+  started in parallel via `invoke_subagent` on a Celsius/Fahrenheit converter job in a scratch
+  folder. Because remote Antigravity sessions only have sub-agents and users can't message them
+  directly, this only exercised peer messaging (`send_message` woke `docs` from WAITING) and file
+  checks, not Bot's real-session workflow. The lead also failed to warn beforehand that only
+  non-messageable sub-agents were available. `converter` wrote `converter.py` and 13 tests; `docs`
+  wrote `README.md` and verified all 13 commands; the lead reran the 13 tests (`OK` in 0.578s) and
+  five CLI checks. Sending the peer id to `docs` woke it for an extra turn while waiting.
 
 ## Codex terminal, real tasks, 2026-12-24
 

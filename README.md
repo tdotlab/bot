@@ -12,7 +12,8 @@ between them by hand.
 You get at most three bots unless you ask for more. In Claude they run on Sonnet at medium
 effort unless you choose otherwise. Bots stay open until you agree to archive them.
 
-**Early: only twenty tiny two-bot jobs have been run.** See [what hasn't been tested](#what-hasnt-been-tested).
+**Early: only nineteen tiny two-bot jobs have been run** (plus one remote Antigravity sub-agent
+fallback run that wasn't real sessions). See [what hasn't been tested](#what-hasnt-been-tested).
 
 ## Which one do I want?
 
@@ -48,9 +49,9 @@ many more tokens than one agent.
 Five runs were in the Claude desktop app on Windows with Haiku 5.5, two on Muse, and five in the
 Codex terminal: three with separate tasks, two with its sub-agents as a fallback. Four were in the
 Hermes terminal, and one failed because a small model ignored the instructions. OpenCode and OpenClaw
-had one each. Two in Antigravity: one stopped when its sandbox blocked a bot, and one finished in a
-remote Linux session (direct typing to sub-agents isn't supported remotely). Each was two bots and a
-toy job. Not tested:
+had one each. Antigravity only has sub-agents: one terminal run stopped when its sandbox blocked a
+bot, and one extra remote Linux sub-agent fallback run wasn't real sessions (direct typing to
+sub-agents isn't supported remotely). Each was two agents and a toy job. Not tested:
 
 - three bots, getting a stuck bot going again, or two bots wanting one file
 - any job bigger than a toy
